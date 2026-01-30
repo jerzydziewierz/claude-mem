@@ -4,10 +4,20 @@ import * as esbuild from 'esbuild';
 import * as fs from 'fs';
 import * as path from 'path';
 import { fileURLToPath } from 'url';
+import { execSync } from 'child_process';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const rootDir = path.join(__dirname, '..');
+
+// Get short git commit hash for version display
+function getGitCommitHash() {
+  try {
+    return execSync('git rev-parse --short HEAD', { cwd: rootDir, encoding: 'utf-8' }).trim();
+  } catch {
+    return 'unknown';
+  }
+}
 
 async function buildViewer() {
   console.log('Building React viewer...');
@@ -28,7 +38,8 @@ async function buildViewer() {
         '.ts': 'ts'
       },
       define: {
-        'process.env.NODE_ENV': '"production"'
+        'process.env.NODE_ENV': '"production"',
+        '__GIT_COMMIT_HASH__': JSON.stringify(getGitCommitHash())
       }
     });
 

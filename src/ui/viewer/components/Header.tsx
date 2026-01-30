@@ -4,6 +4,8 @@ import { ThemePreference } from '../hooks/useTheme';
 import { GitHubStarsButton } from './GitHubStarsButton';
 import { useSpinningFavicon } from '../hooks/useSpinningFavicon';
 
+declare const __GIT_COMMIT_HASH__: string;
+
 interface HeaderProps {
   isConnected: boolean;
   projects: string[];
@@ -41,6 +43,7 @@ export function Header({
           )}
         </div>
         <span className="logo-text">claude-mem</span>
+        <span className="version-badge">{__GIT_COMMIT_HASH__}</span>
       </h1>
       <div className="status">
         <a
